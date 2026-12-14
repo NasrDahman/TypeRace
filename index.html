@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TypeRacer Pro</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- الشريط العلوي -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <h1>TYPERACER <span class="accent">ARENA</span></h1>
+      </div>
+
+      <div class="mode-switcher">
+        <button id="btn-ar" class="mode-btn active" data-lang="ar">
+          مضمار الخيل (عربي)
+        </button>
+        <button id="btn-en" class="mode-btn" data-lang="en">
+          Asphalt Circuit (EN)
+        </button>
+      </div>
+
+      <div class="difficulty-box">
+        <label for="difficulty">سرعة المنافسين:</label>
+        <select id="difficulty">
+          <option value="easy">مبتدئ (30 WPM)</option>
+          <option value="medium" selected>متوسط (55 WPM)</option>
+          <option value="hard">محترف (85 WPM)</option>
+        </select>
+      </div>
+    </header>
+
+    <!-- شاشة العرض الحية 60FPS -->
+    <section class="track-wrapper">
+      <canvas id="raceCanvas"></canvas>
+      <div class="hud-overlay">
+        <div class="stat-pill">
+          <span class="stat-label">السرعة</span>
+          <span class="stat-val" id="wpmDisplay">0</span>
+          <span class="stat-unit">WPM</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">الدقة</span>
+          <span class="stat-val" id="accDisplay">100%</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">التقدم</span>
+          <span class="stat-val" id="progDisplay">0%</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- منطقة النص والطباعة -->
+    <section class="typing-panel">
+      <div class="prompt-header">
+        <span id="trackSubtitle">اكتب النص التالي بأقصى سرعة ودقة لقيادة جوادك نحو خط النهاية</span>
+        <button id="restartBtn" class="action-btn">سباق جديد ↻</button>
+      </div>
+
+      <div id="quoteDisplay" class="quote-box" dir="rtl"></div>
+
+      <input
+        type="text"
+        id="typingInput"
+        class="typing-input"
+        placeholder="ابدأ الكتابة هنا فوراً لبدء السباق..."
+        autocomplete="off"
+        autocorrect="off"
+        autocapitalize="off"
+        spellcheck="false"
+      />
+    </section>
+
+    <!-- نافذة النتائج النهائية -->
+    <div id="resultModal" class="modal hidden">
+      <div class="modal-card">
+        <div class="badge" id="rankBadge">المركز الأول</div>
+        <h2 id="resultTitle">انتهى السباق!</h2>
+        <div class="result-grid">
+          <div class="res-item">
+            <span>السرعة النهائية</span>
+            <strong id="finalWpm">0 WPM</strong>
+          </div>
+          <div class="res-item">
+            <span>نسبة الدقة</span>
+            <strong id="finalAcc">100%</strong>
+          </div>
+          <div class="res-item">
+            <span>الزمن المستغرق</span>
+            <strong id="finalTime">0.0s</strong>
+          </div>
+        </div>
+        <button id="nextRaceBtn" class="primary-btn">السباق التالي</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
